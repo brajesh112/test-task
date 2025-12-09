@@ -1,0 +1,30 @@
+<div id="<%= dom_id user %>">
+  <p>
+    <strong>First Name:</strong>
+    <%= user.first_name %>
+  </p>
+  <p>
+    <strong>Last Name:</strong>
+    <%= user.last_name %>
+  </p>
+  <p>
+    <strong>Age:</strong>
+    <%= user.age %>
+  </p>
+  <p>
+    <strong>Mobile Number:</strong>
+    <%= user.mobile_number %>
+  </p>
+  <p>
+    <strong>Country:</strong>
+    <%= user.country.name if user.country %>
+  </p>
+  <p>
+    <strong>State:</strong>
+    <%= user.state.name if user.state %>
+  </p>
+  <p>
+    <strong>City:</strong>
+    <%= user.city.name if user.city %>
+  </p>
+</div>

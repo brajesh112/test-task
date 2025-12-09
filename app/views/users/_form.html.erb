@@ -1,0 +1,42 @@
+<%= form_with(model: user, id: "user_form") do |form| %>
+  <div>
+    <%= form.label :first_name %>
+    <%= form.text_field :first_name%>
+    <%= show_errors(user, :first_name)%>
+    <p id="first_name_error" style="color: red;"></p>
+  </div>
+  <div>
+    <%= form.label :last_name %>
+    <%= form.text_field :last_name%>
+    <%= show_errors(user, :last_name)%>
+     <p id="last_name_error" style="color: red;"></p>
+  </div>
+  <div>
+    <%= form.label :age %>
+    <%= form.number_field :age%>
+    <%= show_errors(user, :age)%>
+    <p id='age_error' style="color: red;"></p>  
+  </div>
+  <div>
+    <%= form.label :mobile_number%>
+    <%= form.text_field :mobile_number %>
+    <%= show_errors(user, :mobile_number)%>
+    <p id='mobile_number_error' style="color: red;"></p>
+  </div>
+  <div>
+    <%= form.label :country_id %>
+    <%= form.select :country_id, Country.all.map {|country| [country.name, country.id]}, prompt: "Select country"%>
+  </div>
+  <div>
+    <%= form.label :state_id %>
+    <%= form.select :state_id, []%>
+  </div>
+  <div>
+    <%= form.label :city_id %>
+    <%= form.select :city_id, []%>
+  </div>
+  <div>
+    <%= form.submit user.persisted? ? 'Edit user' : 'Create User', class: "submit-btn"%>
+    <%= link_to "Cancel", users_path%>
+  </div>
+<% end %>
